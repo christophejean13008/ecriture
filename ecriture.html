@@ -150,22 +150,7 @@ canvas{display:block;border-radius:12px;touch-action:none;}
 .le-letter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
 .le-letter-btn.custom{border-color:#e67e22;color:#e67e22;}
 
-/* PIN ENSEIGNANT */
-.pin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:400;}
-.pin-overlay.show{display:flex;}
-.pin-card{background:#fff;border-radius:20px;padding:24px;width:min(90vw,320px);
-  display:flex;flex-direction:column;align-items:center;gap:12px;
-  box-shadow:0 8px 32px rgba(0,0,0,.25);}
-.pin-title{font-weight:800;font-size:1.05rem;color:var(--primary);}
-.pin-dots{display:flex;gap:10px;margin:4px 0;}
-.pin-dot{width:14px;height:14px;border-radius:50%;background:var(--line);transition:background .15s;}
-.pin-dot.filled{background:var(--primary);}
-.pin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;}
-.pin-btn{padding:14px;border-radius:12px;border:2px solid var(--line);background:#fff;
-  font-family:Nunito,sans-serif;font-size:1.3rem;font-weight:800;cursor:pointer;color:var(--text);}
-.pin-btn:active{background:var(--bg);}
-.pin-msg{font-size:.8rem;font-weight:700;min-height:18px;}
-.pin-msg.ok{color:#27ae60;} .pin-msg.err{color:var(--red);}
+
 /* PANNEAU ENSEIGNANT */
 #teacherPanel{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:400;}
 #teacherPanel.show{display:flex;}
@@ -252,10 +237,7 @@ canvas{display:block;border-radius:12px;touch-action:none;}
 <div id="screenPrenom">
   <div style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;">
     <h1 style="margin:0;">&#x270F;&#xFE0F; Ecriture cursive</h1>
-    <button onclick="openPinGlobal()" title="Mode enseignant"
-      style="width:42px;height:42px;border-radius:12px;border:2px solid var(--line);
-      background:#fff;font-size:1.3rem;cursor:pointer;flex-shrink:0;
-      box-shadow:0 2px 8px rgba(0,0,0,.1);">&#x1F512;</button>
+
   </div>
 
   <!-- Etape 1 : choix de la classe -->
@@ -264,6 +246,10 @@ canvas{display:block;border-radius:12px;touch-action:none;}
     <div id="classGrid" style="width:100%;max-width:500px;">
       <div style="color:var(--muted);font-size:.85rem;">Chargement&#8230;</div>
     </div>
+  </div>
+
+  <div style="text-align:center;margin-top:4px;">
+    <button onclick="openTeacher()" style="background:none;border:none;color:#ccc;font-size:.7rem;cursor:pointer;font-family:Nunito,sans-serif;padding:4px 8px;">⚙ Enseignant</button>
   </div>
 
   <!-- Etape 2 : choix de l'élève -->
@@ -305,7 +291,7 @@ canvas{display:block;border-radius:12px;touch-action:none;}
   <div class="leitner-header">
     <h2>&#x1F4E6; Mes boites</h2>
     <div class="eleve-badge" id="leitnerNom"></div>
-    <button onclick="openPin()" class="btn bs" style="font-size:.8rem;padding:6px 12px;" title="Mode enseignant">&#x1F512;</button>
+    <button onclick="openTeacher()" class="btn bs" style="font-size:.8rem;padding:6px 12px;" title="Mode enseignant">&#x1F512;</button>
   </div>
   <div class="jour-badge" style="justify-content:space-between;"><span id="leitnerScore" style="font-size:.8rem;color:var(--muted);"></span><div class="jour-num" id="jourNum">1</div><div>Jour</div></div>
   <div class="boites-row">
@@ -1221,40 +1207,7 @@ function resetScore(nom){
 }
 
 // ── PIN ENSEIGNANT ────────────────────────────────────────────────────────
-const PIN_CODE='0308';
-let pinBuffer='';
 
-function openPin(){
-  pinBuffer='';updatePinDots();
-  document.getElementById('pinMsg').textContent='';
-  document.getElementById('pinMsg').className='pin-msg';
-  document.getElementById('pinOverlay').classList.add('show');
-}
-function closePin(){
-  document.getElementById('pinOverlay').classList.remove('show');
-  pinBuffer='';
-}
-function updatePinDots(){
-  for(let i=0;i<4;i++){
-    document.getElementById('pd'+i).classList.toggle('filled',i<pinBuffer.length);
-  }
-}
-function pinPress(k){
-  if(k==='del'){pinBuffer=pinBuffer.slice(0,-1);updatePinDots();return;}
-  if(pinBuffer.length>=4)return;
-  pinBuffer+=k;updatePinDots();
-  if(pinBuffer.length===4){
-    if(pinBuffer===PIN_CODE){
-      const msg=document.getElementById('pinMsg');
-      msg.textContent='Code correct !';msg.className='pin-msg ok';
-      setTimeout(()=>{closePin();openTeacher();},600);
-    } else {
-      const msg=document.getElementById('pinMsg');
-      msg.textContent='Code incorrect';msg.className='pin-msg err';
-      setTimeout(()=>{pinBuffer='';updatePinDots();msg.textContent='';},900);
-    }
-  }
-}
 
 // ── PANNEAU ENSEIGNANT ────────────────────────────────────────────────────
 const tpSelected=new Set();
@@ -1273,9 +1226,6 @@ function openTeacher(){
   updateJourDisplay();
   tpFillClassSel();
   document.getElementById('teacherPanel').classList.add('show');
-}
-function openPinGlobal(){
-  openPin();
 }
 function closeTeacher(){
   document.getElementById('teacherPanel').classList.remove('show');
@@ -1854,34 +1804,6 @@ window.addEventListener('load', async function(){
       <button onclick="leReset()" class="btn bs" style="font-size:.78rem;">&#x21BA; D&eacute;faut</button>
       <button onclick="leSave()" class="btn bp" style="font-size:.85rem;">&#x2713; Enregistrer</button>
       <button onclick="leClose()" class="btn bs" style="font-size:.78rem;">Fermer</button>
-    </div>
-  </div>
-</div>
-
-<!-- PIN OVERLAY -->
-<div class="pin-overlay" id="pinOverlay">
-  <div class="pin-card">
-    <div class="pin-title">&#x1F512; Code enseignant</div>
-    <div class="pin-dots">
-      <div class="pin-dot" id="pd0"></div>
-      <div class="pin-dot" id="pd1"></div>
-      <div class="pin-dot" id="pd2"></div>
-      <div class="pin-dot" id="pd3"></div>
-    </div>
-    <div class="pin-msg" id="pinMsg"></div>
-    <div class="pin-grid">
-      <button class="pin-btn" onclick="pinPress('1')">1</button>
-      <button class="pin-btn" onclick="pinPress('2')">2</button>
-      <button class="pin-btn" onclick="pinPress('3')">3</button>
-      <button class="pin-btn" onclick="pinPress('4')">4</button>
-      <button class="pin-btn" onclick="pinPress('5')">5</button>
-      <button class="pin-btn" onclick="pinPress('6')">6</button>
-      <button class="pin-btn" onclick="pinPress('7')">7</button>
-      <button class="pin-btn" onclick="pinPress('8')">8</button>
-      <button class="pin-btn" onclick="pinPress('9')">9</button>
-      <button class="pin-btn" onclick="pinPress('del')" style="font-size:1rem;">&#x232B;</button>
-      <button class="pin-btn" onclick="pinPress('0')">0</button>
-      <button class="pin-btn btn bp" onclick="closePin()" style="font-size:.85rem;">Ann.</button>
     </div>
   </div>
 </div>
