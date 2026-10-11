@@ -235,9 +235,18 @@ canvas{display:block;border-radius:12px;touch-action:none;}
 <body>
 
 <div id="screenPrenom">
-  <div style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;">
+  <div style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;position:relative;">
     <h1 style="margin:0;">&#x270F;&#xFE0F; Ecriture cursive</h1>
-
+    <button onclick="openTeacher()" title="Mode enseignant"
+      style="position:absolute;right:0;top:50%;transform:translateY(-50%);
+      width:44px;height:44px;border-radius:12px;border:2px solid var(--line);
+      background:#fff;cursor:pointer;font-size:1.4rem;display:flex;align-items:center;
+      justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.1);flex-shrink:0;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
   </div>
 
   <!-- Etape 1 : choix de la classe -->
@@ -246,10 +255,6 @@ canvas{display:block;border-radius:12px;touch-action:none;}
     <div id="classGrid" style="width:100%;max-width:500px;">
       <div style="color:var(--muted);font-size:.85rem;">Chargement&#8230;</div>
     </div>
-  </div>
-
-  <div style="text-align:center;margin-top:4px;">
-    <button onclick="openTeacher()" style="background:none;border:none;color:#ccc;font-size:.7rem;cursor:pointer;font-family:Nunito,sans-serif;padding:4px 8px;">⚙ Enseignant</button>
   </div>
 
   <!-- Etape 2 : choix de l'élève -->
